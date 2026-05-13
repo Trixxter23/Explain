@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticketing System Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background: #f3f4f6; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        h1 { font-size: 28px; color: #1f2937; margin-bottom: 8px; }
+        .subtitle { color: #6b7280; font-size: 14px; }
+        .search-box { margin-top: 16px; display: flex; gap: 12px; }
+        .search-input { flex: 1; padding: 10px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; }
+        .search-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+        
+        .file-card { background: white; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+        .file-header { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+        .file-header:hover { background: #f9fafb; }
+        .file-info { flex: 1; }
+        .file-name { font-weight: 600; color: #1f2937; font-size: 16px; }
+        .file-desc { color: #6b7280; font-size: 13px; margin-top: 2px; }
+        .file-icon { font-size: 20px; color: #3b82f6; margin-right: 12px; }
+        .toggle-icon { font-size: 14px; color: #9ca3af; transition: transform 0.2s; }
+        .toggle-icon.expanded { transform: rotate(180deg); }
+        
+        .file-content { border-top: 1px solid #e5e7eb; overflow-x: auto; }
+        .table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .table th { background: #f9fafb; padding: 10px 16px; text-align: left; color: #374151; font-weight: 600; position: sticky; top: 0; }
+        .table td { padding: 8px 16px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+        .table tr:hover td { background: #f9fafb; }
+        .line-num { color: #9ca3af; font-family: monospace; width: 60px; }
+        .code-cell { font-family: 'Courier New', monospace; background: #f3f4f6; padding: 4px 8px; border-radius: 4px; color: #1f2937; font-size: 12px; min-width: 200px; }
+        .explanation-cell { color: #4b5563; }
+        
+        .footer { margin-top: 24px; background: #eff6ff; border-radius: 12px; padding: 16px 20px; color: #1e40af; font-size: 14px; }
+        .footer strong { display: block; margin-bottom: 4px; }
+        
+        .hidden { display: none; }
+        .search-empty { text-align: center; padding: 40px; color: #6b7280; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <div class="header">
+            <h1>🚌 Bus Ticketing System - File Documentation</h1>
+            <p class="subtitle">Complete line-by-line explanation of all 14 Python modules</p>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search files or descriptions..." />
+            </div>
+        </div>
+
+        <div id="fileList"></div>
+
+        <div class="footer">
+            <strong>📌 System Overview:</strong>
+            This bus ticketing system consists of 14 Python modules that work together to provide administrator and user functionality.
+            The system allows administrators to manage seats, set fares, view tickets, and clear records, while users can book tickets
+            by selecting destinations and available seats. Data is stored in text files (seats.txt, prices.txt, tickets.txt).
+        </div>
+    </div>
+
+    <script>
+        // DATA - All file content
+        const files = [{
+            name: 'admin_verif.py',
+            description: 'Administrator login verification module',
+            content: [
+                { line: 1, code: 'import admin1', explanation: 'Imports the admin1 module which contains the admin menu interface' },
+                { line: 3, code: 'def login(admin_list):', explanation: 'Defines the login function that takes an admin_list parameter' },
+                { line: 4, code: '    username = "admin"', explanation: 'Sets the expected username to "admin"' },
+                { line: 5, code: '    password = "admin"', explanation: 'Sets the expected password to "admin"' },
+                { line: 7, code: '    uname = str(input("Enter username: "))', explanation: 'Prompts user for username input and converts to string' },
+                { line: 8, code: '    upass = str(input("Enter password: "))', explanation: 'Prompts user for password input and converts to string' },
+                { line: 10, code: '    if (uname == username) & (upass == password):', explanation: 'Checks if both username and password match the hardcoded values using bitwise AND operator' },
+                { line: 11, code: '        print("Access Granted")', explanation: 'Prints success message if credentials are correct' },
+                { line: 12, code: '        admin1.admin(login)', explanation: 'Calls the admin function from admin1 module, passing the login function as parameter' },
+                { line: 13, code: '    else:', explanation: 'Executes if credentials do not match' },
+                { line: 14, code: '        print("Access denied")', explanation: 'Prints access denied message' },
+                { line: 15, code: '    return', explanation: 'Returns from the function' },
+            ]
+        }, {
+            name: 'admin1.py',
+            description: 'Main administrator menu interface',
+            content: [
+                { line: 1, code: 'import set_seats', explanation: 'Imports the set_seats module for configuring available seats' },
+                { line: 2, code: 'import update_seat', explanation: 'Imports the update_seat module for modifying existing seats' },
+                { line: 3, code: 'import delete_seat', explanation: 'Imports the delete_seat module for removing seats' },
+                { line: 4, code: 'import fare_price', explanation: 'Imports the fare_price module for setting ticket prices' },
+                { line: 5, code: 'import view_tickets', explanation: 'Imports the view_tickets module for displaying booked tickets' },
+                { line: 6, code: 'import back', explanation: 'Imports the back module for returning to previous menu' },
+                { line: 7, code: 'import read_seats', explanation: 'Imports the read_seats module for viewing seat availability' },
+                { line: 8, code: 'import clear_records', explanation: 'Imports the clear_records module for resetting all data' },
+                { line: 10, code: 'def admin(admin_list):', explanation: 'Defines the admin function that takes an admin_list parameter' },
+                { line: 12, code: '    while True:', explanation: 'Starts an infinite loop for the admin menu' },
+                { line: 13, code: '        print ("1. Set Available Seats")', explanation: 'Displays menu option 1' },
+                { line: 14, code: '        print ("2. Update Available Seats")', explanation: 'Displays menu option 2' },
+                { line: 15, code: '        print ("3. View Available Seats")', explanation: 'Displays menu option 3' },
+                { line: 16, code: '        print ("4. Delete Available Seats")', explanation: 'Displays menu option 4' },
+                { line: 17, code: '        print ("5. Set Fare Price")', explanation: 'Displays menu option 5' },
+                { line: 18, code: '        print ("6. View Tickets")', explanation: 'Displays menu option 6' },
+                { line: 19, code: '        print ("7. Clear Records")', explanation: 'Displays menu option 7' },
+                { line: 20, code: '        print ("8. Back")', explanation: 'Displays menu option 8 to return to main menu' },
+                { line: 22, code: '        choice = input("Select an Option (1-4): ")', explanation: 'Prompts user to select an option (note: prompt shows 1-4 but options go to 8)' },
+                { line: 24, code: '        if choice == "1":', explanation: 'Checks if user selected option 1' },
+                { line: 25, code: '            set_seats.set_seats(admin_list)', explanation: 'Calls the set_seats function with admin_list parameter' },
+                { line: 26, code: '        if choice == "2":', explanation: 'Checks if user selected option 2' },
+                { line: 27, code: '            update_seat.update(admin_list)', explanation: 'Calls the update function from update_seat module' },
+                { line: 28, code: '        if choice == "3":', explanation: 'Checks if user selected option 3' },
+                { line: 29, code: '            read_seats.read(admin_list)', explanation: 'Calls the read function from read_seats module' },
+                { line: 30, code: '        if choice == "4":', explanation: 'Checks if user selected option 4' },
+                { line: 31, code: '            delete_seat.delete(admin_list)', explanation: 'Calls the delete function from delete_seat module' },
+                { line: 32, code: '        if choice == "5":', explanation: 'Checks if user selected option 5' },
+                { line: 33, code: '            fare_price.fare_price(admin_list)', explanation: 'Calls the fare_price function from fare_price module' },
+                { line: 34, code: '        if choice == "6":', explanation: 'Checks if user selected option 6' },
+                { line: 35, code: '            view_tickets.view_tickets(admin_list)', explanation: 'Calls the view_tickets function from view_tickets module' },
+                { line: 36, code: '        if choice == "7":', explanation: 'Checks if user selected option 7' },
+                { line: 37, code: '            clear_records.clear()', explanation: 'Calls the clear function from clear_records module' },
+                { line: 38, code: '        if choice == "8":', explanation: 'Checks if user selected option 8' },
+                { line: 39, code: '            back.back()', explanation: 'Calls the back function from back module' },
+                { line: 40, code: '            return', explanation: 'Returns from the admin function, exiting back to main menu' },
+            ]
+        }, {
+            name: 'back.py',
+            description: 'Module for returning to the main menu',
+            content: [
+                { line: 1, code: 'def back():', explanation: 'Defines the back function' },
+                { line: 3, code: '    print("\\nReturning to Main Menu...")', explanation: 'Prints a message indicating return to main menu' },
+                { line: 4, code: '    return True', explanation: 'Returns True to indicate successful navigation back' },
+            ]
+        }, {
+            name: 'clear_records.py',
+            description: 'Module for clearing all system data files',
+            content: [
+                { line: 1, code: 'import os', explanation: 'Imports the os module for file system operations' },
+                { line: 2, code: 'def clear():', explanation: 'Defines the clear function' },
+                { line: 3, code: '    files = ["prices.txt", "seats.txt", "tickets.txt"]', explanation: 'Lists the files to be cleared' },
+                { line: 6, code: '    all_empty = True', explanation: 'Initializes a flag assuming all files are empty' },
+                { line: 7, code: '    for filename in files:', explanation: 'Iterates through each file in the list' },
+                { line: 8, code: '        try:', explanation: 'Starts a try block to handle file access errors' },
+                { line: 9, code: '            if os.path.getsize(filename) > 0:', explanation: 'Checks if the file size is greater than 0 bytes' },
+                { line: 10, code: '                all_empty = False', explanation: 'Sets flag to False if any file has content' },
+                { line: 11, code: '                break', explanation: 'Exits the loop early if a non-empty file is found' },
+                { line: 12, code: '        except FileNotFoundError:', explanation: 'Catches FileNotFoundError if file does not exist' },
+                { line: 13, code: '            pass', explanation: 'Ignores the error and continues (treats missing file as empty)' },
+                { line: 15, code: '    if all_empty:', explanation: 'Checks if all files are empty' },
+                { line: 16, code: '        print("No records found. Nothing to clear.")', explanation: 'Prints message when no records exist' },
+                { line: 17, code: '        return', explanation: 'Returns from the function' },
+                { line: 20, code: '    for filename in files:', explanation: 'Iterates through each file in the list' },
+                { line: 21, code: '        with open(filename, "w") as file:', explanation: 'Opens each file in write mode (truncates content)' },
+                { line: 22, code: '            pass', explanation: 'Does nothing, effectively clearing the file' },
+                { line: 24, code: '    print("Records Cleared.")', explanation: 'Prints confirmation message' },
+            ]
+        }, {
+            name: 'confirm_ticket.py',
+            description: 'Module for confirming and saving ticket bookings',
+            content: [
+                { line: 1, code: 'from file_handler import save_ticket', explanation: 'Imports the save_ticket function from file_handler module' },
+                { line: 3, code: 'def confirm_ticket(ticket):', explanation: 'Defines the confirm_ticket function that takes a ticket dictionary' },
+                { line: 4, code: '    print("\\n===== CONFIRM YOUR BOOKING =====")', explanation: 'Prints a confirmation header' },
+                { line: 5, code: '    print(f"Passenger Name: {ticket[\'name\']}")', explanation: 'Displays the passenger name from the ticket dictionary' },
+                { line: 6, code: '    print(f"Destination: {ticket[\'destination\']}")', explanation: 'Displays the destination from the ticket dictionary' },
+                { line: 7, code: '    print(f"Seat: {ticket[\'seat\']}")', explanation: 'Displays the seat(s) from the ticket dictionary' },
+                { line: 8, code: '    print(f"Total Fare: {ticket[\'total_price\']}")', explanation: 'Displays the total fare from the ticket dictionary' },
+                { line: 10, code: '    confirm = input("Confirm booking? (yes/no): ").lower()', explanation: 'Prompts user to confirm the booking and converts input to lowercase' },
+                { line: 12, code: '    if confirm == "yes":', explanation: 'Checks if user confirmed the booking' },
+                { line: 13, code: '        save_ticket(ticket)', explanation: 'Calls save_ticket to save the booking to file' },
+                { line: 14, code: '        print("Booking confirmed and saved!")', explanation: 'Prints confirmation message' },
+                { line: 15, code: '    else:', explanation: 'Executes if user did not confirm' },
+                { line: 16, code: '        print("Booking cancelled.")', explanation: 'Prints cancellation message' },
+            ]
+        }, {
+            name: 'create_ticket.py',
+            description: 'Module for creating new ticket bookings',
+            content: [
+                { line: 1, code: 'from file_handler import get_reserved_seats, get_destination_prices, get_admin_seats', explanation: 'Imports helper functions from file_handler module' },
+                { line: 2, code: 'from confirm_ticket import confirm_ticket', explanation: 'Imports the confirm_ticket function' },
+                { line: 4, code: 'def create_ticket():', explanation: 'Defines the create_ticket function' },
+                { line: 5, code: '    admin_provided_seats = get_admin_seats()', explanation: 'Gets the list of seats set by the administrator' },
+                { line: 6, code: '    if not admin_provided_seats:', explanation: 'Checks if no seats have been set' },
+                { line: 7, code: '        print("Error: No seats have been set by the Administrator.")', explanation: 'Prints error message' },
+                { line: 8, code: '        return', explanation: 'Returns from the function' },
+                { line: 10, code: '    reserved_seats = get_reserved_seats()', explanation: 'Gets the list of already reserved seats' },
+                { line: 11, code: '    available_seats = [s for s in admin_provided_seats if s not in reserved_seats]', explanation: 'Creates a list of available seats by filtering out reserved ones' },
+                { line: 13, code: '    available_prices = get_destination_prices()', explanation: 'Gets the dictionary of destination prices' },
+                { line: 14, code: '    if not available_prices:', explanation: 'Checks if no destinations are available' },
+                { line: 15, code: '        print("Error: No destinations available.")', explanation: 'Prints error message' },
+                { line: 16, code: '        return', explanation: 'Returns from the function' },
+                { line: 18, code: '    name = input("Enter passenger name: ")', explanation: 'Prompts user for passenger name' },
+                { line: 19, code: '    print("Available Destinations:", ", ".join(available_prices.keys()))', explanation: 'Displays all available destinations' },
+                { line: 20, code: '    destination = input("Enter destination: ").strip().capitalize()', explanation: 'Prompts for destination, removes spaces, and capitalizes' },
+                { line: 22, code: '    if destination not in available_prices:', explanation: 'Checks if the entered destination exists' },
+                { line: 23, code: '        print("Invalid destination.")', explanation: 'Prints error message for invalid destination' },
+                { line: 24, code: '        return', explanation: 'Returns from the function' },
+                { line: 26, code: '    fare = available_prices[destination]', explanation: 'Gets the fare price for the selected destination' },
+                { line: 27, code: '    try:', explanation: 'Starts a try block for numeric input validation' },
+                { line: 28, code: '        passengers = int(input("Enter number of passengers: "))', explanation: 'Prompts for number of passengers and converts to integer' },
+                { line: 29, code: '    except ValueError:', explanation: 'Catches ValueError if input is not a number' },
+                { line: 30, code: '        return', explanation: 'Returns from the function on invalid input' },
+                { line: 32, code: '    total_price = fare * passengers', explanation: 'Calculates total price by multiplying fare by number of passengers' },
+                { line: 33, code: '    if len(available_seats) < passengers:', explanation: 'Checks if there are enough available seats' },
+                { line: 34, code: '        print("Sorry, not enough seats available.")', explanation: 'Prints error message for insufficient seats' },
+                { line: 35, code: '        return', explanation: 'Returns from the function' },
+                { line: 37, code: '    print("Available Seats:", available_seats)', explanation: 'Displays the list of available seats' },
+                { line: 38, code: '    print(f"\\nYou need to select {passengers} seat(s).")', explanation: 'Informs user how many seats they need to select' },
+                { line: 39, code: '    seat_input = input(f"Enter {passengers} seat(s) separated by commas: ").strip()', explanation: 'Prompts user to enter the seat numbers' },
+                { line: 42, code: '    choices = [s.strip().upper() for s in seat_input.split(",")]', explanation: 'Splits input by commas, removes spaces, and converts to uppercase' },
+                { line: 44, code: '    if len(choices) != passengers:', explanation: 'Checks if the number of seats selected matches the number of passengers' },
+                { line: 45, code: '        print(f"Error: You entered {len(choices)} seats for {passengers} passengers.")', explanation: 'Prints error message for mismatch' },
+                { line: 46, code: '        return', explanation: 'Returns from the function' },
+                { line: 48, code: '    selected_seats = []', explanation: 'Initializes an empty list for selected seats' },
+                { line: 49, code: '    for seat in choices:', explanation: 'Iterates through each selected seat' },
+                { line: 50, code: '        if seat not in available_seats:', explanation: 'Checks if the seat is available' },
+                { line: 51, code: '            print(f"Invalid choice: \'{seat}\' is not available.")', explanation: 'Prints error message for invalid seat' },
+                { line: 52, code: '            return', explanation: 'Returns from the function' },
+                { line: 53, code: '        if seat in selected_seats:', explanation: 'Checks for duplicate seat selection' },
+                { line: 54, code: '            print(f"Error: Seat {seat} selected more than once.")', explanation: 'Prints error message for duplicate seats' },
+                { line: 55, code: '            return', explanation: 'Returns from the function' },
+                { line: 56, code: '        selected_seats.append(seat)', explanation: 'Adds the valid seat to the selected seats list' },
+                { line: 58, code: '    ticket = {', explanation: 'Creates a ticket dictionary with booking details' },
+                { line: 59, code: '        "name": name,', explanation: 'Sets passenger name' },
+                { line: 60, code: '        "destination": destination,', explanation: 'Sets destination' },
+                { line: 61, code: '        "seat": selected_seats,', explanation: 'Sets selected seats' },
+                { line: 62, code: '        "passengers": passengers,', explanation: 'Sets number of passengers' },
+                { line: 63, code: '        "total_price": total_price', explanation: 'Sets total price' },
+                { line: 64, code: '    }', explanation: 'Closes the ticket dictionary' },
+                { line: 65, code: '    confirm_ticket(ticket)', explanation: 'Calls confirm_ticket to confirm and save the booking' },
+            ]
+        }, {
+            name: 'delete_seat.py',
+            description: 'Module for deleting seats from the system',
+            content: [
+                { line: 1, code: 'def delete(admin_list):', explanation: 'Defines the delete function that takes an admin_list parameter' },
+                { line: 3, code: '    with open("seats.txt", "r") as file:', explanation: 'Opens the seats.txt file for reading' },
+                { line: 4, code: '        view = file.readlines()', explanation: 'Reads all lines from the file into a list' },
+                { line: 6, code: '    for index in range(len(view)):', explanation: 'Iterates through each seat with its index' },
+                { line: 7, code: '        print (f"{index}: {view [index].strip()}")', explanation: 'Displays each seat with its index number' },
+                { line: 9, code: '    dele = int(input("Select seat you want to delete: "))', explanation: 'Prompts user to select a seat by index number' },
+                { line: 10, code: '    print (f"Succesffuly deleted seat {dele}")', explanation: 'Prints success message (note: typo in "Successfully")' },
+                { line: 12, code: '    view.pop(dele)', explanation: 'Removes the selected seat from the list' },
+                { line: 14, code: '    with open("seats.txt", "w") as file:', explanation: 'Opens the seats.txt file for writing' },
+                { line: 15, code: '        for seats in view:', explanation: 'Iterates through the updated list of seats' },
+                { line: 16, code: '            file.write(seats.strip() + "\\n")', explanation: 'Writes each seat to the file, stripping whitespace and adding newline' },
+                { line: 18, code: '    return', explanation: 'Returns from the function' },
+            ]
+        }, {
+            name: 'exit_handler.py',
+            description: 'Module for handling program exit',
+            content: [
+                { line: 1, code: 'import sys', explanation: 'Imports the sys module for system-specific functions' },
+                { line: 3, code: 'def exit_program():', explanation: 'Defines the exit_program function' },
+                { line: 4, code: '    print("\\nThank you for using the program!")', explanation: 'Prints a farewell message' },
+                { line: 5, code: '    sys.exit()', explanation: 'Calls sys.exit() to terminate the program' },
+            ]
+        }, {
+            name: 'fare_price.py',
+            description: 'Module for setting fare prices for destinations',
+            content: [
+                { line: 1, code: 'def fare_price(admin_list):', explanation: 'Defines the fare_price function that takes an admin_list parameter' },
+                { line: 2, code: '    print("------------------------")', explanation: 'Prints a separator line' },
+                { line: 3, code: '    print("      Set Fare Price    ")', explanation: 'Prints the section title' },
+                { line: 4, code: '    print("------------------------")', explanation: 'Prints a separator line' },
+                { line: 7, code: '    while True:', explanation: 'Starts an infinite loop for destination input validation' },
+                { line: 8, code: '        destination = input("Enter Destination: ").strip().capitalize()', explanation: 'Prompts for destination, removes spaces, and capitalizes' },
+                { line: 12, code: '        if destination.replace(" ", "").isalpha() and destination != "":', explanation: 'Validates that destination contains only letters (allowing spaces)' },
+                { line: 13, code: '            print(f"Destination {destination} has been successfully set.")', explanation: 'Prints success message' },
+                { line: 14, code: '            break', explanation: 'Exits the validation loop' },
+                { line: 15, code: '        else:', explanation: 'Executes if validation fails' },
+                { line: 16, code: '            print("Invalid input. Please use letters only.")', explanation: 'Prints error message' },
+                { line: 20, code: '    while True:', explanation: 'Starts an infinite loop for price input validation' },
+                { line: 21, code: '        try:', explanation: 'Starts a try block for numeric input validation' },
+                { line: 22, code: '            price = float(input(f"Enter Fare Price for {destination}: "))', explanation: 'Prompts for price and converts to float' },
+                { line: 23, code: '            break', explanation: 'Exits the loop if price is valid' },
+                { line: 24, code: '        except ValueError:', explanation: 'Catches ValueError if input is not a number' },
+                { line: 25, code: '            print("Invalid input. Price must be a number (e.g., 10.50).")', explanation: 'Prints error message for invalid price input' },
+                { line: 27, code: '    filename = "prices.txt"', explanation: 'Sets the filename for storing prices' },
+                { line: 29, code: '    try:', explanation: 'Starts a try block for file operations' },
+                { line: 30, code: '        with open(filename, "a+") as file:', explanation: 'Opens the file in append+read mode' },
+                { line: 31, code: '            file.seek(0)', explanation: 'Moves file pointer to the beginning of the file' },
+                { line: 32, code: '            lines = file.readlines()', explanation: 'Reads all existing lines from the file' },
+                { line: 33, code: '            for line in lines:', explanation: 'Iterates through each existing line' },
+                { line: 34, code: '                if line.startswith(f"{destination}|"):', explanation: 'Checks if the destination already exists' },
+                { line: 35, code: '                    print(f"Error: Price for {destination} is already set.")', explanation: 'Prints error if destination exists' },
+                { line: 36, code: '                    return', explanation: 'Returns from the function' },
+                { line: 38, code: '            file.write(f"{destination}|{price}\\n")', explanation: 'Writes the new destination and price to the file' },
+                { line: 39, code: '            print(f"Success! {destination} fare set to {price}.")', explanation: 'Prints success message' },
+                { line: 40, code: '    except IOError:', explanation: 'Catches IOError for file access issues' },
+                { line: 41, code: '        print("An error occurred while accessing the file.")', explanation: 'Prints error message for file access problems' },
+            ]
+        }, {
+            name: 'file_handler.py',
+            description: 'Helper module for file operations across the system',
+            content: [
+                { line: 2, code: 'FILE_NAME = "tickets.txt"', explanation: 'Sets constant for tickets file name' },
+                { line: 3, code: 'SEATS_FILE = "seats.txt"', explanation: 'Sets constant for seats file name' },
+                { line: 6, code: 'def save_ticket(ticket):', explanation: 'Defines the save_ticket function that takes a ticket dictionary' },
+                { line: 8, code: '    seats_string = ",".join(ticket[\'seat\'])', explanation: 'Converts the list of seats to a comma-separated string' },
+                { line: 9, code: '    with open(FILE_NAME, "a") as file:', explanation: 'Opens the tickets file in append mode' },
+                { line: 10, code: '        file.write(', explanation: 'Starts writing ticket data to file' },
+                { line: 11, code: '            f"{ticket[\'name\']}|{ticket[\'destination\']}|{seats_string}|{ticket[\'passengers\']}|{ticket[\'total_price\']}\\n"', explanation: 'Writes ticket data formatted with pipe delimiters' },
+                { line: 12, code: '        )', explanation: 'Closes the file.write statement' },
+                { line: 14, code: 'def get_admin_seats():', explanation: 'Defines the get_admin_seats function' },
+                { line: 15, code: '    try:', explanation: 'Starts a try block for file operations' },
+                { line: 16, code: '        with open("seats.txt", "r") as file:', explanation: 'Opens the seats file for reading' },
+                { line: 18, code: '            return [line.strip() for line in file if line.strip()]', explanation: 'Returns a list of non-empty seat entries' },
+                { line: 19, code: '    except FileNotFoundError:', explanation: 'Catches FileNotFoundError if seats file does not exist' },
+                { line: 20, code: '        return []', explanation: 'Returns an empty list if file is not found' },
+                { line: 23, code: 'def get_reserved_seats():', explanation: 'Defines the get_reserved_seats function' },
+                { line: 24, code: '    reserved_seats = []', explanation: 'Initializes an empty list for reserved seats' },
+                { line: 25, code: '    try:', explanation: 'Starts a try block for file operations' },
+                { line: 26, code: '        with open(FILE_NAME, "r") as file:', explanation: 'Opens the tickets file for reading' },
+                { line: 27, code: '            for line in file:', explanation: 'Iterates through each line in the tickets file' },
+                { line: 28, code: '                data = line.strip().split("|")', explanation: 'Splits each line by pipe delimiter' },
+                { line: 29, code: '                if len(data) == 5:', explanation: 'Checks if the line has the expected number of fields' },
+                { line: 31, code: '                    individual_seats = data[2].split(",")', explanation: 'Splits the seats field by comma' },
+                { line: 32, code: '                    reserved_seats.extend(individual_seats)', explanation: 'Adds individual seats to the reserved seats list' },
+                { line: 33, code: '    except FileNotFoundError:', explanation: 'Catches FileNotFoundError if tickets file does not exist' },
+                { line: 34, code: '        open(FILE_NAME, "w").close()', explanation: 'Creates an empty tickets file if it does not exist' },
+                { line: 35, code: '    return reserved_seats', explanation: 'Returns the list of reserved seats' },
+                { line: 37, code: 'def get_destination_prices():', explanation: 'Defines the get_destination_prices function' },
+                { line: 38, code: '    prices = {}', explanation: 'Initializes an empty dictionary for prices' },
+                { line: 39, code: '    try:', explanation: 'Starts a try block for file operations' },
+                { line: 40, code: '        with open("prices.txt", "r") as file:', explanation: 'Opens the prices file for reading' },
+                { line: 41, code: '            for line in file:', explanation: 'Iterates through each line in the prices file' },
+                { line: 42, code: '                parts = line.strip().split("|")', explanation: 'Splits each line by pipe delimiter' },
+                { line: 43, code: '                if len(parts) == 2:', explanation: 'Checks if the line has destination and price' },
+                { line: 46, code: '                    destination, price_val = parts', explanation: 'Unpacks the list into destination and price variables' },
+                { line: 49, code: '                    prices[destination] = float(price_val)', explanation: 'Adds the destination and price to the dictionary' },
+                { line: 50, code: '    except FileNotFoundError:', explanation: 'Catches FileNotFoundError if prices file does not exist' },
+                { line: 51, code: '        pass', explanation: 'Ignores the error and continues' },
+                { line: 52, code: '    return prices', explanation: 'Returns the dictionary of destination prices' },
+            ]
+        }, {
+            name: 'main.py',
+            description: 'Main entry point for the bus ticketing system',
+            content: [
+                { line: 1, code: 'import exit_handler', explanation: 'Imports the exit_handler module' },
+                { line: 2, code: 'import user_main', explanation: 'Imports the user_main module' },
+                { line: 3, code: 'import admin_verif', explanation: 'Imports the admin_verif module' },
+                { line: 5, code: 'def main():', explanation: 'Defines the main function' },
+                { line: 7, code: '    admin = []', explanation: 'Initializes an empty list for admin data' },
+                { line: 9, code: '    while True:', explanation: 'Starts an infinite loop for the main menu' },
+                { line: 10, code: '        print ("------------------------ \\n " \\', explanation: 'Starts printing the menu header' },
+                { line: 11, code: '               "  BUS TICKETING SYSTEM \\n" \\', explanation: 'Continues printing the menu header' },
+                { line: 12, code: '               "------------------------")', explanation: 'Completes the menu header' },
+                { line: 13, code: '        print ("1. Administrator")', explanation: 'Displays menu option 1' },
+                { line: 14, code: '        print ("2. User")', explanation: 'Displays menu option 2' },
+                { line: 15, code: '        print ("3. Exit")', explanation: 'Displays menu option 3' },
+                { line: 17, code: '        choice = input("Select an Option (1-3): ")', explanation: 'Prompts user to select an option' },
+                { line: 19, code: '        if choice == "1":', explanation: 'Checks if user selected option 1' },
+                { line: 20, code: '            admin_verif.login(admin)', explanation: 'Calls the login function from admin_verif module' },
+                { line: 21, code: '        if choice == "2":', explanation: 'Checks if user selected option 2' },
+                { line: 22, code: '            user_main.mainn(admin)', explanation: 'Calls the mainn function from user_main module' },
+                { line: 23, code: '        if choice == "3":', explanation: 'Checks if user selected option 3' },
+                { line: 24, code: '            exit_handler.exit_program()', explanation: 'Calls the exit_program function to terminate the program' },
+                { line: 26, code: 'if __name__ == "__main__":', explanation: 'Checks if the script is being run directly' },
+                { line: 27, code: '    main()', explanation: 'Calls the main function to start the program' },
+            ]
+        }, {
+            name: 'read_seats.py',
+            description: 'Module for reading and displaying seat availability',
+            content: [
+                { line: 1, code: 'def read(admin_list):', explanation: 'Defines the read function that takes an admin_list parameter' },
+                { line: 2, code: '        print("\\n------------------------------------------------------------")', explanation: 'Prints a separator line' },
+                { line: 3, code: '        print("                   AVAILABLE SEATS LIST                      ")', explanation: 'Prints the section title' },
+                { line: 4, code: '        print("------------------------------------------------------------")', explanation: 'Prints a separator line' },
+                { line: 6, code: '        try:', explanation: 'Starts a try block for file operations' },
+                { line: 8, code: '            with open("seats.txt", "r") as file:', explanation: 'Opens the seats file for reading' },
+                { line: 9, code: '                content = file.read()', explanation: 'Reads the entire content of the file' },
+                { line: 10, code: '                all_seats = set(', explanation: 'Creates a set to store all seats' },
+                { line: 11, code: '                    int(s.strip())', explanation: 'Converts each seat to integer after stripping whitespace' },
+                { line: 12, code: '                    for s in content.replace("\\n", ",").split(",")', explanation: 'Splits the content by commas and newlines' },
+                { line: 13, code: '                    if s.strip()', explanation: 'Filters out empty strings' },
+                { line: 14, code: '                )', explanation: 'Closes the set comprehension' },
+                { line: 17, code: '            occupied_seats = set()', explanation: 'Creates an empty set for occupied seats' },
+                { line: 18, code: '            try:', explanation: 'Starts a try block for reading tickets file' },
+                { line: 19, code: '                with open("tickets.txt", "r") as file:', explanation: 'Opens the tickets file for reading' },
+                { line: 20, code: '                    for line in file:', explanation: 'Iterates through each line in the tickets file' },
+                { line: 21, code: '                        data = line.strip().split("|")', explanation: 'Splits each line by pipe delimiter' },
+                { line: 22, code: '                        if len(data) == 5:', explanation: 'Checks if the line has the expected number of fields' },
+                { line: 24, code: '                            for seat in data[2].split(","):', explanation: 'Splits the seats field by comma' },
+                { line: 25, code: '                                occupied_seats.add(int(seat.strip()))', explanation: 'Adds each seat to the occupied seats set' },
+                { line: 26, code: '            except FileNotFoundError:', explanation: 'Catches FileNotFoundError if tickets file does not exist' },
+                { line: 27, code: '                print("No tickets booked yet.")', explanation: 'Prints message if no tickets exist' },
+                { line: 30, code: '            available_seats = sorted(all_seats - occupied_seats)', explanation: 'Calculates available seats by subtracting occupied from total' },
+                { line: 32, code: '            print(f"Total Seats  : {len(all_seats)}")', explanation: 'Displays total number of seats' },
+                { line: 33, code: '            print(f"Occupied     : {len(occupied_seats)}")', explanation: 'Displays number of occupied seats' },
+                { line: 34, code: '            print(f"Available    : {len(available_seats)}")', explanation: 'Displays number of available seats' },
+                { line: 35, code: '            print("-" * 50)', explanation: 'Prints a separator line' },
+                { line: 37, code: '            if available_seats:', explanation: 'Checks if there are available seats' },
+                { line: 38, code: '                print("Available Seat Numbers:")', explanation: 'Prints header for available seats list' },
+                { line: 39, code: '                print(", ".join(str(s) for s in available_seats))', explanation: 'Displays the list of available seats' },
+                { line: 40, code: '            else:', explanation: 'Executes if no seats are available' },
+                { line: 41, code: '                print("No available seats. All seats are occupied.")', explanation: 'Prints message when all seats are occupied' },
+                { line: 43, code: '        except FileNotFoundError:', explanation: 'Catches FileNotFoundError if seats file does not exist' },
+                { line: 44, code: '            print("Error: \'seats.txt\' not found.")', explanation: 'Prints error message' },
+                { line: 45, code: '        except Exception as e:', explanation: 'Catches any other exception' },
+                { line: 46, code: '            print(f"An unexpected error occurred: {e}")', explanation: 'Prints the error message for any unexpected exception' },
+            ]
+        }, {
+            name: 'set_seats.py',
+            description: 'Module for setting available seats',
+            content: [
+                { line: 1, code: 'def set_seats(admin_list):', explanation: 'Defines the set_seats function that takes an admin_list parameter' },
+                { line: 2, code: '    print ("------------------------ \\n" \\', explanation: 'Starts printing the section title' },
+                { line: 3, code: '           "        Set Seats        \\n" \\', explanation: 'Continues printing the section title' },
+                { line: 4, code: '           "------------------------")', explanation: 'Completes the section title' },
+                { line: 6, code: '    filename = "seats.txt"', explanation: 'Sets the filename for storing seats' },
+                { line: 8, code: '    while True:', explanation: 'Starts an infinite loop for seat input' },
+                { line: 10, code: '        raw_input = input("Enter Seat Number(s) separated by commas (or \'exit\' to stop): ").strip()', explanation: 'Prompts user to enter seat numbers' },
+                { line: 12, code: '        if raw_input.lower() == \'exit\':', explanation: 'Checks if user wants to exit' },
+                { line: 13, code: '            break', explanation: 'Exits the loop' },
+                { line: 14, code: '        if not raw_input:', explanation: 'Checks if input is empty' },
+                { line: 15, code: '            print("Invalid input: Cannot be empty.")', explanation: 'Prints error message for empty input' },
+                { line: 16, code: '            continue', explanation: 'Continues to next iteration' },
+                { line: 19, code: '        input_seats = [s.strip().upper() for s in raw_input.split(",")]', explanation: 'Splits input by commas, removes spaces, and converts to uppercase' },
+                { line: 21, code: '        try:', explanation: 'Starts a try block for file operations' },
+                { line: 22, code: '            with open(filename, "a+") as file:', explanation: 'Opens the file in append+read mode' },
+                { line: 23, code: '                file.seek(0)', explanation: 'Moves file pointer to the beginning' },
+                { line: 25, code: '                existing_seats = [line.strip().upper() for line in file.readlines()]', explanation: 'Reads existing seats from the file' },
+                { line: 27, code: '                for seat in input_seats:', explanation: 'Iterates through each input seat' },
+                { line: 28, code: '                    if seat == "":', explanation: 'Skips empty entries' },
+                { line: 29, code: '                        continue', explanation: 'Continues to next iteration' },
+                { line: 31, code: '                    if seat in existing_seats:', explanation: 'Checks if the seat already exists' },
+                { line: 32, code: '                        print(f"Error: Seat {seat} is already in the system!")', explanation: 'Prints error message for duplicate seat' },
+                { line: 33, code: '                    else:', explanation: 'Executes if seat is new' },
+                { line: 35, code: '                        file.write(seat + "\\n")', explanation: 'Writes the new seat to the file' },
+                { line: 36, code: '                        print(f"Success! Seat {seat} saved.")', explanation: 'Prints success message' },
+                { line: 39, code: '                break', explanation: 'Exits the loop after processing one batch' },
+                { line: 41, code: '        except IOError:', explanation: 'Catches IOError for file access issues' },
+                { line: 42, code: '            print("An Error occurred while accessing the file")', explanation: 'Prints error message' },
+                { line: 43, code: '            break', explanation: 'Exits the loop on file error' },
+            ]
+        }, {
+            name: 'update_seat.py',
+            description: 'Module for updating existing seats',
+            content: [
+                { line: 1, code: 'def update(admin_list):', explanation: 'Defines the update function that takes an admin_list parameter' },
+                { line: 3, code: '    print ("------------------------ \\n " \\', explanation: 'Starts printing the section title' },
+                { line: 4, code: '           "       UPDATE SEAT        \\n" \\', explanation: 'Continues printing the section title' },
+                { line: 5, code: '           "------------------------")', explanation: 'Completes the section title' },
+                { line: 7, code: '    with open("seats.txt", "r") as file:', explanation: 'Opens the seats file for reading' },
+                { line: 8, code: '        view = file.readlines()', explanation: 'Reads all lines from the file into a list' },
+                { line: 10, code: '    for index in range(len(view)):', explanation: 'Iterates through each seat with its index' },
+                { line: 11, code: '        print (f"{index}: {view [index].strip()}")', explanation: 'Displays each seat with its index number' },
+                { line: 13, code: '    seat = int(input("Enter Seat you want to update: "))', explanation: 'Prompts user to select a seat by index number' },
+                { line: 14, code: '    new_seat = input("Enter new seat number: ")', explanation: 'Prompts user to enter the new seat number' },
+                { line: 15, code: '    view[seat] = (f"{new_seat}")', explanation: 'Replaces the selected seat with the new seat number' },
+                { line: 17, code: '    with open("seats.txt", "w") as file:', explanation: 'Opens the seats file for writing' },
+                { line: 18, code: '        for seats in view:', explanation: 'Iterates through the updated list of seats' },
+                { line: 19, code: '            file.write(seats.strip() + "\\n")', explanation: 'Writes each seat to the file, stripping whitespace and adding newline' },
+                { line: 21, code: '    return', explanation: 'Returns from the function' },
+            ]
+        }, {
+            name: 'user_main.py',
+            description: 'Main user interface for ticket booking',
+            content: [
+                { line: 1, code: 'from create_ticket import create_ticket', explanation: 'Imports the create_ticket function' },
+                { line: 3, code: 'def mainn(admin):', explanation: 'Defines the mainn function that takes an admin parameter' },
+                { line: 4, code: '    while True:', explanation: 'Starts an infinite loop for the user menu' },
+                { line: 5, code: '        print("\\n===== USER TICKET BOOKING SYSTEM =====")', explanation: 'Prints the user menu header' },
+                { line: 6, code: '        print("1. Book Ticket")', explanation: 'Displays menu option 1' },
+                { line: 7, code: '        print("2. Exit")', explanation: 'Displays menu option 2' },
+                { line: 9, code: '        choice = input("Enter your choice: ")', explanation: 'Prompts user to select an option' },
+                { line: 11, code: '        if choice == "1":', explanation: 'Checks if user selected option 1' },
+                { line: 12, code: '            create_ticket()', explanation: 'Calls the create_ticket function to start booking' },
+                { line: 14, code: '        elif choice == "2":', explanation: 'Checks if user selected option 2' },
+                { line: 15, code: '            print("Thank you for using the system!")', explanation: 'Prints thank you message' },
+                { line: 16, code: '            break', explanation: 'Exits the user menu loop' },
+                { line: 18, code: '        else:', explanation: 'Executes for invalid input' },
+                { line: 19, code: '            print("Invalid choice. Please try again.")', explanation: 'Prints error message for invalid input' },
+                { line: 21, code: 'if __name__ == "__mainn_":', explanation: 'Checks if the script is being run directly (note: typo in mainn_)' },
+                { line: 22, code: '    mainn()', explanation: 'Calls the mainn function' },
+            ]
+        }, {
+            name: 'view_tickets.py',
+            description: 'Module for viewing booked tickets',
+            content: [
+                { line: 3, code: 'def view_tickets(admin_list):', explanation: 'Defines the view_tickets function with admin_list parameter' },
+                { line: 4, code: '    print("\\n------------------------------------------------------------")', explanation: 'Prints a separator line' },
+                { line: 5, code: '    print("                   BOOKED TICKETS LIST                      ")', explanation: 'Prints the section title' },
+                { line: 6, code: '    print("------------------------------------------------------------")', explanation: 'Prints a separator line' },
+                { line: 8, code: '    try:', explanation: 'Starts a try block for file operations' },
+                { line: 9, code: '        with open("tickets.txt", "r") as file:', explanation: 'Opens the tickets file for reading' },
+                { line: 10, code: '            tickets = file.readlines()', explanation: 'Reads all lines from the file into a list' },
+                { line: 12, code: '            if not tickets:', explanation: 'Checks if the tickets list is empty' },
+                { line: 13, code: '                print("No tickets have been booked yet.")', explanation: 'Prints message if no tickets exist' },
+                { line: 14, code: '                return', explanation: 'Returns from the function' },
+                { line: 17, code: '            print(f"{\'No.\':<4} {\'Passenger\':<15} {\'Dest.\':<12} {\'Seats\':<18} {\'Total\'}")', explanation: 'Prints the table header with formatted columns' },
+                { line: 18, code: '            print("-" * 65)', explanation: 'Prints a separator line' },
+                { line: 20, code: '            for index, line in enumerate(tickets, start=1):', explanation: 'Iterates through each ticket with an index starting from 1' },
+                { line: 21, code: '                data = line.strip().split("|")', explanation: 'Splits each line by pipe delimiter' },
+                { line: 23, code: '                if len(data) == 5:', explanation: 'Checks if the line has the expected number of fields' },
+                { line: 24, code: '                    name = data[0]', explanation: 'Extracts the passenger name' },
+                { line: 25, code: '                    dest = data[1]', explanation: 'Extracts the destination' },
+                { line: 27, code: '                    seats_data = data[2]', explanation: 'Extracts the seats data' },
+                { line: 28, code: '                    display_seats = str(seats_data).replace("[", "").replace("]", "").replace("\'", "")', explanation: 'Formats the seats data by removing brackets and quotes' },
+                { line: 30, code: '                    price = data[4]', explanation: 'Extracts the total price' },
+                { line: 32, code: '                    print(f"{index:<4} {name:<15} {dest:<12} {display_seats:<18} P{price}")', explanation: 'Prints the ticket data in formatted columns' },
+                { line: 33, code: '                else:', explanation: 'Executes if the line has an invalid format' },
+                { line: 34, code: '                    print(f"{index:<4} [Error: Invalid data format]")', explanation: 'Prints error message for invalid data format' },
+                { line: 36, code: '    except FileNotFoundError:', explanation: 'Catches FileNotFoundError if tickets file does not exist' },
+                { line: 37, code: '        print("Error: \'tickets.txt\' not found.")', explanation: 'Prints error message' },
+                { line: 38, code: '    except Exception as e:', explanation: 'Catches any other exception' },
+                { line: 39, code: '        print(f"An unexpected error occurred: {e}")', explanation: 'Prints the error message for any unexpected exception' },
+            ]
+        }];
+
+        // State management
+        let expandedFiles = {};
+        let searchTerm = '';
+
+        // DOM elements
+        const fileListEl = document.getElementById('fileList');
+        const searchInput = document.getElementById('searchInput');
+
+        // Toggle file expansion
+        function toggleFile(filename) {
+            expandedFiles[filename] = !expandedFiles[filename];
+            renderFiles();
+        }
+
+        // Render files
+        function renderFiles() {
+            const filteredFiles = files.filter(file => 
+                file.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                file.description.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            if (filteredFiles.length === 0) {
+                fileListEl.innerHTML = `<div class="search-empty">No files found matching "${searchTerm}"</div>`;
+                return;
+            }
+
+            let html = '';
+            filteredFiles.forEach(file => {
+                const isExpanded = expandedFiles[file.name] || false;
+                
+                html += `
+                    <div class="file-card">
+                        <div class="file-header" onclick="toggleFile('${file.name}')">
+                            <div class="file-info">
+                                <div style="display:flex;align-items:center;">
+                                    <span class="file-icon">📄</span>
+                                    <div>
+                                        <div class="file-name">${file.name}</div>
+                                        <div class="file-desc">${file.description}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="toggle-icon ${isExpanded ? 'expanded' : ''}">▼</span>
+                        </div>
+                        <div class="file-content ${isExpanded ? '' : 'hidden'}">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:60px;">Line</th>
+                                        <th style="width:40%;">Code</th>
+                                        <th>Explanation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${file.content.map(line => `
+                                        <tr>
+                                            <td class="line-num">${line.line || ''}</td>
+                                            <td><code class="code-cell">${line.code || ' '}</code></td>
+                                            <td class="explanation-cell">${line.explanation}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            });
+
+            fileListEl.innerHTML = html;
+        }
+
+        // Search handler
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderFiles();
+        });
+
+        // Initial render
+        renderFiles();
+
+        // Make toggle function globally accessible
+        window.toggleFile = toggleFile;
+    </script>
+</body>
+</html>
